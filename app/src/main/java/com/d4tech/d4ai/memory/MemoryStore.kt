@@ -110,6 +110,9 @@ object MemoryStore {
         p.edit().putString(K_CHAT, arr.toString()).apply()
     }
 
+    /** Alias used by PollinationsClient — same as recentChat. */
+    fun chatHistory(turns: Int = 12): List<MemoryTurn> = recentChat(turns)
+
     fun recentChat(turns: Int = 8): List<MemoryTurn> {
         val raw = prefs()?.getString(K_CHAT, null) ?: return emptyList()
         return try {

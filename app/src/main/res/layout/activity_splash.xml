@@ -3,32 +3,55 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#050b18">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:gravity="center"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="24dp">
+
         <ImageView
-            android:layout_width="120dp"
-            android:layout_height="120dp"
+            android:id="@+id/logo"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
             android:src="@drawable/d4ai_logo"
-            android:contentDescription="@string/app_name" />
+            android:contentDescription="@string/app_name"
+            android:scaleType="centerCrop" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="D4AI"
             android:textColor="#FFFFFF"
-            android:textSize="32sp"
+            android:textSize="28sp"
             android:textStyle="bold" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Creating Solutions, Innovating Lives"
-            android:textColor="#94A3B8"
-            android:textSize="13sp" />
+            android:letterSpacing="0.25"
+            android:text="D 4 T E C H"
+            android:textColor="#8BA3C7"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Creating Solutions. Innovating Lives."
+            android:textColor="#8BA3C7"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#22d3ee" />
     </LinearLayout>
 </FrameLayout>
