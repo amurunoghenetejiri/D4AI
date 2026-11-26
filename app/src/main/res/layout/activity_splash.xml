@@ -14,8 +14,8 @@
 
         <ImageView
             android:id="@+id/logo"
-            android:layout_width="112dp"
-            android:layout_height="112dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
             android:src="@drawable/d4ai_logo"
             android:contentDescription="@string/app_name"
             android:scaleType="centerCrop" />
@@ -23,17 +23,17 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="18dp"
             android:text="D4AI"
             android:textColor="#FFFFFF"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:letterSpacing="0.25"
+            android:letterSpacing="0.28"
             android:text="D 4 T E C H"
             android:textColor="#8BA3C7"
             android:textSize="11sp" />
@@ -46,12 +46,5 @@
             android:text="Creating Solutions. Innovating Lives."
             android:textColor="#8BA3C7"
             android:textSize="12sp" />
-
-        <ProgressBar
-            android:layout_width="120dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:indeterminate="true"
-            android:indeterminateTint="#22d3ee" />
     </LinearLayout>
 </FrameLayout>
