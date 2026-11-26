@@ -6,556 +6,597 @@
 <title>D4AI</title>
 <style>
 :root{
-  --bg:#050b18;--panel:#071427;--card:#0d1f38;--line:rgba(56,189,248,.14);
-  --cyan:#22d3ee;--blue:#3b82f6;--blue2:#2563eb;--text:#e8f4ff;--muted:#8ba3c7;
-  --ok:#34d399;--user:#3b82f6;
+  --bg:#050b18;--panel:#0a1628;--card:#0d1f38;--line:rgba(56,189,248,.14);
+  --cyan:#22d3ee;--blue:#3b82f6;--text:#e8f4ff;--muted:#8ba3c7;--ok:#34d399;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--text);
 font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-body{background:radial-gradient(ellipse 120% 80% at 50% -30%,#0e2748 0%,#050b18 55%)}
-#app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto;position:relative}
-
-/* ---- Splash (only cold start) ---- */
-#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
-background:radial-gradient(ellipse at 50% 35%,#0e2748 0%,#050b18 70%);transition:opacity .4s ease}
-#splash.hide{opacity:0;pointer-events:none}
-.sp-orb{position:relative;width:110px;height:110px;display:grid;place-items:center;margin-bottom:18px}
-.sp-orb img{width:78px;height:78px;border-radius:50%;object-fit:cover;position:relative;z-index:2;
-box-shadow:0 0 32px rgba(59,130,246,.55)}
-.sp-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(34,211,238,.45);
-animation:ringOut 1.6s ease-out infinite}
-.sp-ring.d2{animation-delay:.55s;border-color:rgba(59,130,246,.35)}
-@keyframes ringOut{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-.sp-title{font-size:26px;font-weight:800}
-.sp-brand{margin-top:6px;font-size:11px;letter-spacing:.28em;color:var(--muted)}
-.sp-motto{margin-top:10px;font-size:12px;color:var(--muted)}
-
-/* ---- Header ---- */
-header{display:flex;align-items:center;gap:10px;padding:8px 12px;
-padding-top:max(8px,env(safe-area-inset-top));
-background:rgba(5,11,24,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:30;flex-shrink:0}
-header .logo{width:40px;height:40px;border-radius:50%;object-fit:cover;
-box-shadow:0 0 14px rgba(34,211,238,.4);border:1.5px solid rgba(34,211,238,.35)}
-header .meta{flex:1;min-width:0}
-header .meta h1{font-size:16px;font-weight:700;line-height:1.15}
-header .meta .online{font-size:11px;color:var(--ok);display:flex;align-items:center;gap:5px;margin-top:2px}
-header .meta .online i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
-.auto-btn{border:1px solid rgba(34,211,238,.35);background:rgba(14,40,70,.7);color:var(--cyan);
-font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
-.auto-btn.on{background:linear-gradient(90deg,#0e7490,#0891b2);color:#fff;border-color:transparent}
-.ib{background:transparent;border:0;color:var(--text);width:40px;height:40px;border-radius:12px;
-display:grid;place-items:center;cursor:pointer}
-.ib:active{background:rgba(255,255,255,.07)}
+body{background:radial-gradient(ellipse 120% 70% at 50% -25%,#0e2748 0%,#050b18 55%)}
+.screen{display:none;flex-direction:column;height:100%;max-width:520px;margin:0 auto;position:relative}
+.screen.on{display:flex}
+.ib{background:0;border:0;color:var(--text);width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
 .ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---- Chat ---- */
-#main{flex:1;overflow-y:auto;padding:14px 12px 8px;-webkit-overflow-scrolling:touch}
-.welcome{text-align:center;padding:36px 16px 24px}
-.welcome .orb{width:96px;height:96px;margin:0 auto 16px;position:relative;display:grid;place-items:center}
-.welcome .orb img{width:76px;height:76px;border-radius:50%;object-fit:cover;z-index:2;position:relative;
-box-shadow:0 0 36px rgba(59,130,246,.5)}
-.welcome .orb .r{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(34,211,238,.35);animation:ringOut 2s ease-out infinite}
-.welcome h2{font-size:20px;font-weight:700;margin-bottom:8px}
-.welcome p{font-size:13px;color:var(--muted);line-height:1.55;max-width:300px;margin:0 auto}
+/* splash */
+#splash{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:radial-gradient(ellipse at 50% 35%,#0e2748 0%,#050b18 70%);transition:opacity .4s}
+#splash.hide{opacity:0;pointer-events:none}
+.sp-orb{position:relative;width:120px;height:120px;display:grid;place-items:center;margin-bottom:16px}
+.sp-orb img{width:84px;height:84px;border-radius:50%;z-index:2;position:relative;box-shadow:0 0 36px rgba(59,130,246,.55)}
+.sp-orb .r{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(34,211,238,.4);animation:ring 1.6s ease-out infinite}
+.sp-orb .r2{inset:-10px;animation-delay:.5s;border-color:rgba(59,130,246,.28)}
+@keyframes ring{0%{transform:scale(.7);opacity:.85}100%{transform:scale(1.4);opacity:0}}
+.sp-title{font-size:28px;font-weight:800;background:linear-gradient(90deg,#67e8f9,#818cf8);-webkit-background-clip:text;color:transparent}
+.sp-brand{margin-top:6px;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.sp-motto{margin-top:10px;font-size:12px;color:var(--muted)}
 
-.row{display:flex;gap:8px;margin:12px 0;animation:up .22s ease}
+/* chat header */
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));
+background:rgba(5,11,24,.94);border-bottom:1px solid var(--line);flex-shrink:0;z-index:20}
+.topbar img.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(34,211,238,.35);box-shadow:0 0 12px rgba(34,211,238,.35)}
+.topbar .meta{flex:1;min-width:0}
+.topbar .meta h1{font-size:16px;font-weight:700}
+.topbar .online{font-size:11px;color:var(--ok);display:flex;align-items:center;gap:5px}
+.topbar .online i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.auto-btn{border:1px solid rgba(34,211,238,.35);background:rgba(14,40,70,.75);color:var(--cyan);font-size:11px;font-weight:600;padding:7px 12px;border-radius:999px}
+.auto-btn.on{background:linear-gradient(90deg,#0e7490,#0891b2);color:#fff;border-color:transparent}
+
+#chatMain{flex:1;overflow-y:auto;padding:12px 14px 10px;-webkit-overflow-scrolling:touch}
+/* hero — NEVER removed */
+.hero{text-align:center;padding:20px 8px 8px}
+.hero-orb{width:130px;height:130px;margin:0 auto 12px;position:relative;display:grid;place-items:center}
+.hero-orb img{width:100px;height:100px;border-radius:50%;z-index:2;position:relative;object-fit:cover;
+box-shadow:0 0 40px rgba(59,130,246,.5)}
+.hero-orb .r{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(34,211,238,.35);animation:ring 2.2s ease-out infinite}
+.hero-orb .r2{inset:-18px;animation-delay:.7s;border-color:rgba(99,102,241,.25)}
+.hero h2{font-size:28px;font-weight:800;background:linear-gradient(90deg,#67e8f9,#a78bfa);-webkit-background-clip:text;color:transparent}
+.hero .brand{font-size:11px;letter-spacing:.28em;color:var(--muted);margin-top:4px}
+.hero .motto{font-size:13px;color:var(--muted);margin-top:8px}
+.welcome-card{margin:16px 0 8px;background:rgba(13,31,56,.95);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;text-align:left;position:relative}
+.welcome-card .av{width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px}
+.welcome-card .body{font-size:14px;line-height:1.55;color:#dbeafe;min-height:4.5em}
+.welcome-card .prompt{margin-top:12px;font-size:13px;color:var(--muted)}
+
+.row{display:flex;gap:8px;margin:12px 0;animation:up .2s ease}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .row.user{justify-content:flex-end}
-.row .av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;margin-top:2px;
-border:1px solid rgba(34,211,238,.3)}
-.row .col{max-width:86%;display:flex;flex-direction:column}
-.row.user .col{align-items:flex-end}
+.row .av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;margin-top:2px}
+.row .col{max-width:86%}
+.row.user .col{display:flex;flex-direction:column;align-items:flex-end}
 .bubble{padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.row.ai .bubble{background:rgba(13,31,56,.95);border:1px solid var(--line);border-top-left-radius:6px;color:#dbeafe}
-.row.user .bubble{background:linear-gradient(135deg,#3b82f6,#2563eb);border-top-right-radius:6px;color:#fff}
-.row .meta-t{font-size:10px;color:var(--muted);margin-top:4px;padding:0 4px}
-.actions{display:flex;gap:2px;margin-top:6px;padding-left:2px}
-.actions button{background:transparent;border:0;color:var(--muted);width:32px;height:28px;border-radius:8px;
-display:grid;place-items:center}
-.actions button:active{background:rgba(255,255,255,.06);color:var(--cyan)}
+.row.ai .bubble{background:rgba(13,31,56,.95);border:1px solid var(--line);border-top-left-radius:6px}
+.row.user .bubble{background:linear-gradient(135deg,#3b82f6,#2563eb);border-top-right-radius:6px}
+.row .time{font-size:10px;color:var(--muted);margin-top:4px;padding:0 4px}
+.actions{display:flex;gap:2px;margin-top:6px}
+.actions button{background:0;border:0;color:var(--muted);width:32px;height:28px;border-radius:8px;display:grid;place-items:center}
+.actions button:active{color:var(--cyan)}
 .actions svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* Thinking orb (matches web) */
-.thinking{display:flex;flex-direction:column;align-items:center;padding:20px 0 8px}
+.thinking{display:flex;justify-content:center;padding:16px 0}
 .thinking .orb{width:72px;height:72px;position:relative;display:grid;place-items:center}
-.thinking .orb img{width:52px;height:52px;border-radius:50%;z-index:2;position:relative;
-box-shadow:0 0 24px rgba(59,130,246,.55)}
-.thinking .orb .r{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(34,211,238,.4);
-animation:ringOut 1.4s ease-out infinite}
+.thinking .orb img{width:52px;height:52px;border-radius:50%;z-index:2;position:relative;box-shadow:0 0 24px rgba(59,130,246,.5)}
+.thinking .orb .r{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(34,211,238,.4);animation:ring 1.4s ease-out infinite}
 .thinking .orb .r2{inset:-12px;animation-delay:.45s;border-color:rgba(59,130,246,.28)}
 
-/* ---- Composer ---- */
-#composer{display:flex;align-items:center;gap:6px;padding:8px 10px;
-padding-bottom:max(10px,env(safe-area-inset-bottom));
+#composer{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom));
 background:rgba(5,11,24,.96);border-top:1px solid var(--line);flex-shrink:0}
-#composer .tool{width:40px;height:40px;border-radius:12px;border:0;background:transparent;color:var(--muted);
-display:grid;place-items:center}
-#composer .tool:active{color:var(--cyan)}
+#composer .tool{width:40px;height:40px;border:0;background:0;color:var(--muted);display:grid;place-items:center;border-radius:12px}
 #composer .tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#inputWrap{flex:1;display:flex;align-items:center;background:rgba(12,26,51,.9);
-border:1px solid rgba(34,211,238,.22);border-radius:999px;padding:2px 4px 2px 14px;min-height:44px}
-#input{flex:1;background:transparent;border:0;outline:none;color:var(--text);font-size:14px;
-font-family:inherit;resize:none;max-height:100px;padding:10px 0;line-height:1.35}
-#input::placeholder{color:#64748b}
-#sendBtn{width:44px;height:44px;border-radius:50%;border:0;margin-left:2px;flex-shrink:0;
-background:linear-gradient(145deg,#3b82f6,#1d4ed8);display:grid;place-items:center;
-box-shadow:0 0 16px rgba(59,130,246,.4);overflow:hidden}
-#sendBtn img{width:44px;height:44px;object-fit:cover;border-radius:50%}
+#inputWrap{flex:1;display:flex;align-items:center;background:rgba(12,26,51,.9);border:1px solid rgba(34,211,238,.22);border-radius:999px;padding:2px 4px 2px 14px;min-height:44px}
+#input{flex:1;background:0;border:0;outline:0;color:var(--text);font-size:14px;font-family:inherit;resize:none;max-height:100px;padding:10px 0}
+#sendBtn{width:44px;height:44px;border-radius:50%;border:0;margin-left:2px;background:linear-gradient(145deg,#3b82f6,#1d4ed8);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 14px rgba(59,130,246,.4)}
+#sendBtn img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 #sendBtn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sendBtn.stop{background:#1e293b;border:1px solid rgba(34,211,238,.3)}
-#sendBtn.stop svg{stroke:var(--cyan)}
 
-/* ---- Drawer ---- */
+/* drawer */
 #drawerBg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80}
 #drawerBg.on{display:block}
-#drawer{position:fixed;top:0;left:0;bottom:0;width:min(82vw,300px);z-index:90;
-background:linear-gradient(180deg,#0a1628 0%,#050b18 100%);
-border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .28s ease;
-display:flex;flex-direction:column;padding-top:max(12px,env(safe-area-inset-top))}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:min(82vw,300px);z-index:90;background:linear-gradient(180deg,#0a1628,#050b18);
+border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .28s;display:flex;flex-direction:column;padding-top:max(12px,env(safe-area-inset-top))}
 #drawer.on{transform:translateX(0)}
-#drawer .dhead{display:flex;align-items:center;gap:10px;padding:12px 16px 14px;border-bottom:1px solid var(--line)}
-#drawer .dhead img{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(34,211,238,.35)}
-#drawer .dhead h2{font-size:16px;font-weight:700}
-#drawer .dhead .online{font-size:11px;color:var(--ok);display:flex;align-items:center;gap:5px}
-#drawer .dhead .online i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
-#drawer .close{margin-left:auto;background:0;border:0;color:var(--muted);font-size:20px;padding:6px}
-#drawer .nav{flex:1;overflow-y:auto;padding:12px 10px 8px}
-#drawer .new{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:12px;
-background:linear-gradient(90deg,#3b82f6,#2563eb);color:#fff;font-size:14px;font-weight:600;
-padding:13px 16px;margin-bottom:10px}
-#drawer .item{display:flex;align-items:center;gap:14px;width:100%;border:0;background:0;
-color:var(--text);font-size:14px;padding:13px 12px;border-radius:10px;text-align:left}
-#drawer .item:active{background:rgba(255,255,255,.05)}
-#drawer .item svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#drawer .dhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#drawer .dhead img{width:42px;height:42px;border-radius:50%}
+#drawer .nav{flex:1;overflow-y:auto;padding:12px 10px}
+#drawer .new{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#3b82f6,#2563eb);color:#fff;font-weight:600;padding:13px 16px;margin-bottom:10px;font-size:14px}
+#drawer .item{display:flex;align-items:center;gap:14px;width:100%;border:0;background:0;color:var(--text);font-size:14px;padding:13px 12px;border-radius:10px;text-align:left}
+#drawer .item svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #drawer .sec{font-size:10px;color:var(--muted);letter-spacing:.1em;padding:14px 12px 6px;text-transform:uppercase}
-#drawer .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
-#drawer .sw{width:44px;height:24px;border-radius:999px;background:#1e3a5f;position:relative;border:0}
-#drawer .sw.on{background:#06b6d4}
-#drawer .sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
-#drawer .sw.on i{transform:translateX(20px)}
-#drawer .foot{padding:10px 14px;font-size:10px;color:var(--muted);text-align:center;border-top:1px solid var(--line);
-padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#drawer .foot{padding:10px;font-size:10px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
 
-/* Voice screens */
-#voiceOverlay{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;
-background:radial-gradient(ellipse at top,#0b1a3a 0%,#050b18 55%)}
-#voiceOverlay.on{display:flex}
-#voiceOverlay .vtop{display:flex;align-items:center;gap:10px;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
-#voiceOverlay .vcenter{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
-#voiceOverlay .vorb{width:130px;height:130px;border-radius:50%;background:linear-gradient(180deg,#60a5fa,#1d4ed8);
-display:grid;place-items:center;position:relative;box-shadow:0 0 40px rgba(59,130,246,.5)}
-#voiceOverlay .vorb::before,#voiceOverlay .vorb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(34,211,238,.35);animation:ringOut 1.6s ease-out infinite}
-#voiceOverlay .vorb::before{inset:-12px}
-#voiceOverlay .vorb::after{inset:-24px;animation-delay:.5s;border-color:rgba(59,130,246,.25)}
-#voiceOverlay .vorb img{width:70px;height:70px;border-radius:50%;z-index:2}
-#voiceOverlay .cap{margin-top:22px;max-width:300px;padding:12px 16px;border-radius:16px;background:var(--card);
-border:1px solid var(--line);font-size:14px;color:var(--muted);min-height:52px}
-#voiceOverlay .vact{display:flex;justify-content:center;gap:14px;padding:16px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
-#voiceOverlay .vact button{border:0;border-radius:999px;padding:12px 22px;font-size:13px;font-weight:600}
+/* subpage header */
+.subhead{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));
+background:rgba(5,11,24,.96);border-bottom:1px solid var(--line);flex-shrink:0}
+.subhead h1{flex:1;font-size:18px;font-weight:700}
+.subhead .plus{width:40px;height:40px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;display:grid;place-items:center}
+.subbody{flex:1;overflow-y:auto;padding:12px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+
+/* history */
+.search{display:flex;align-items:center;gap:8px;background:rgba(12,26,51,.9);border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin-bottom:12px}
+.search input{flex:1;background:0;border:0;outline:0;color:var(--text);font-size:14px}
+.hitem{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(13,31,56,.9);border:1px solid var(--line);margin-bottom:10px}
+.hitem img{width:40px;height:40px;border-radius:50%}
+.hitem .t{font-size:14px;font-weight:600}
+.hitem .s{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.hitem .tm{font-size:11px;color:var(--muted);margin-left:auto;margin-right:8px}
+.hitem .del{background:0;border:0;color:var(--muted);padding:6px}
+
+/* settings */
+.scard{background:rgba(13,31,56,.9);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.scard img{width:48px;height:48px;border-radius:50%}
+.ssec{font-size:11px;color:var(--muted);letter-spacing:.08em;margin:14px 0 8px;text-transform:uppercase}
+.srow{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(13,31,56,.9);border:1px solid var(--line);margin-bottom:1px}
+.srow:first-of-type{border-radius:14px 14px 0 0}
+.srow:last-of-type{border-radius:0 0 14px 14px;margin-bottom:12px}
+.srow .ic{width:36px;height:36px;border-radius:50%;background:rgba(34,211,238,.12);display:grid;place-items:center;color:var(--cyan);font-size:16px}
+.srow .lab{flex:1}
+.srow .lab b{display:block;font-size:14px}
+.srow .lab span{font-size:12px;color:var(--muted)}
+.srow .val{font-size:13px;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vcard{background:rgba(13,31,56,.9);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;position:relative}
+.vcard.active{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 1px rgba(34,211,238,.25)}
+.vcard .nm{font-weight:700;font-size:14px;margin:6px 0 2px}
+.vcard .tg{font-size:11px;color:var(--muted)}
+.vcard .ds{font-size:11px;color:#64748b;margin-top:4px}
+.vcard .badge{position:absolute;top:8px;right:8px;font-size:10px;background:var(--cyan);color:#042f2e;padding:2px 6px;border-radius:999px;font-weight:600}
+
+/* voice overlays */
+.vpage{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:radial-gradient(ellipse at top,#0b1a3a 0%,#050b18 55%);max-width:520px;margin:0 auto;left:0;right:0}
+.vpage.on{display:flex}
+.vpage .vt{display:flex;align-items:center;gap:10px;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
+.vpage .voice-chip{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:6px 12px;font-size:12px;background:rgba(12,26,51,.8)}
+.vpage .vc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.vpage .vorb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#60a5fa,#1d4ed8);display:grid;place-items:center;position:relative;box-shadow:0 0 40px rgba(59,130,246,.45)}
+.vpage .vorb::before,.vpage .vorb::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(34,211,238,.3);animation:ring 1.8s ease-out infinite}
+.vpage .vorb::before{inset:-14px}
+.vpage .vorb::after{inset:-28px;animation-delay:.55s;border-color:rgba(99,102,241,.22)}
+.vpage .vorb img{width:72px;height:72px;border-radius:50%;z-index:2}
+.vpage h2{margin-top:20px;font-size:20px;font-weight:700}
+.vpage .sub{margin-top:6px;font-size:13px;color:var(--muted)}
+.vpage .timer{margin-top:6px;font-size:13px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.vpage .cap{margin-top:18px;width:min(92%,340px);min-height:56px;padding:12px 14px;border-radius:16px;background:rgba(13,31,56,.9);border:1px solid var(--line);font-size:14px;color:var(--muted);text-align:left}
+.vpage .cap[contenteditable]{outline:0;color:var(--text)}
+.vpage .rowbtns{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.vpage .rowbtns button{border:0;border-radius:12px;padding:12px 20px;font-size:13px;font-weight:600}
 .btn-g{background:rgba(255,255,255,.1);color:var(--text)}
 .btn-p{background:linear-gradient(90deg,#3b82f6,#1d4ed8);color:#fff}
-.call-badge{font-size:11px;color:var(--cyan);margin-top:4px}
+.vpage .bottom{display:flex;align-items:center;justify-content:center;gap:28px;padding:16px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.vpage .bottom .c{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text);display:grid;place-items:center}
+.vpage .bottom .main{width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(145deg,#3b82f6,#1d4ed8);display:grid;place-items:center;box-shadow:0 0 24px rgba(59,130,246,.45);overflow:hidden}
+.vpage .bottom .main img{width:64px;height:64px;object-fit:cover}
+
+/* floating bubble when minimized from call */
+#callBubble{display:none;position:fixed;right:16px;bottom:100px;z-index:120;width:64px;height:64px;border-radius:50%;
+background:linear-gradient(145deg,#3b82f6,#1d4ed8);box-shadow:0 8px 28px rgba(0,0,0,.45);overflow:hidden;border:2px solid rgba(34,211,238,.4)}
+#callBubble.on{display:block}
+#callBubble img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<!-- Cold-start splash only -->
 <div id="splash">
-  <div class="sp-orb">
-    <span class="sp-ring"></span><span class="sp-ring d2"></span>
-    <img src="../d4ai_logo.png" alt="D4AI"/>
-  </div>
+  <div class="sp-orb"><span class="r"></span><span class="r r2"></span><img src="../d4ai_logo.png" alt=""/></div>
   <div class="sp-title">D4AI</div>
   <div class="sp-brand">D 4 T E C H</div>
   <div class="sp-motto">Creating Solutions. Innovating Lives.</div>
 </div>
 
-<div id="app">
-  <header>
+<!-- CHAT -->
+<div class="screen on" id="screenChat">
+  <div class="topbar">
     <img class="logo" src="../d4ai_logo.png" alt=""/>
-    <div class="meta">
-      <h1>D4AI</h1>
-      <div class="online"><i></i> Online · v5-Ultimate</div>
-    </div>
+    <div class="meta"><h1>D4AI</h1><div class="online"><i></i> Online · v5-Ultimate</div></div>
     <button class="auto-btn on" id="autoTalk" type="button">Auto-talk On</button>
-    <button class="ib" id="btnMenu" type="button" aria-label="Menu">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </header>
-
-  <div id="main">
-    <div class="welcome" id="welcome">
-      <div class="orb">
-        <span class="r"></span>
-        <img src="../d4ai_logo.png" alt=""/>
-      </div>
-      <h2>Hi — I'm D4AI</h2>
-      <p>Your personal AI by D4TECH. Ask anything, run phone commands, or talk with voice. Creating Solutions, Innovating Lives.</p>
-    </div>
+    <button class="ib" id="btnMenu" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
-
-  <div id="composer">
-    <button class="tool" id="btnLink" type="button" title="Attach" aria-label="Attach">
-      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-    </button>
-    <button class="tool" id="btnMic" type="button" title="Voice note" aria-label="Voice note">
-      <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-    </button>
-    <div id="inputWrap">
-      <textarea id="input" rows="1" placeholder="Message D4AI…"></textarea>
+  <div id="chatMain">
+    <div class="hero" id="hero">
+      <div class="hero-orb"><span class="r"></span><span class="r r2"></span><img src="../d4ai_logo.png" alt=""/></div>
+      <h2>D4AI</h2>
+      <div class="brand">D 4 T E C H</div>
+      <div class="motto">Creating Solutions. Innovating Lives.</div>
+      <div class="welcome-card">
+        <div><img class="av" src="../d4ai_logo.png" alt=""/> <span id="welcomeType"></span></div>
+        <div class="prompt">Ask me anything — what's on your mind?</div>
+      </div>
     </div>
-    <button id="sendBtn" type="button" aria-label="Send">
-      <img id="sendLogo" src="../d4ai_logo.png" alt=""/>
-      <svg id="sendIcon" style="display:none" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      <svg id="stopIcon" style="display:none" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></svg>
-    </button>
+    <div id="msgs"></div>
+  </div>
+  <div id="composer">
+    <button class="tool" id="btnLink" type="button"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <button class="tool" id="btnMic" type="button"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+    <div id="inputWrap"><textarea id="input" rows="1" placeholder="Message D4AI…"></textarea></div>
+    <button id="sendBtn" type="button"><img id="sendLogo" src="../d4ai_logo.png" alt=""/><svg id="sendIcon" style="display:none" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><svg id="stopIcon" style="display:none" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="#22d3ee" stroke="none"/></svg></button>
   </div>
 </div>
+
+<!-- HISTORY -->
+<div class="screen" id="screenHistory">
+  <div class="subhead">
+    <button class="ib" id="histBack" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <h1>Chat History</h1>
+    <button class="plus" id="histNew" type="button">+</button>
+  </div>
+  <div class="subbody">
+    <div class="search"><span style="opacity:.6">🕒</span><input id="histSearch" placeholder="Search conversations…"/></div>
+    <div id="histList"></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="screenSettings">
+  <div class="subhead">
+    <button class="ib" id="setBack" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <h1>Settings</h1>
+  </div>
+  <div class="subbody">
+    <div class="scard"><img src="../d4ai_logo.png" alt=""/><div><b>D4AI</b><div style="font-size:12px;color:var(--muted)">Your personal AI assistant</div></div></div>
+    <div class="ssec">Preferences</div>
+    <div class="srow" id="rowAppear"><div class="ic">🌙</div><div class="lab"><b>Appearance</b></div><div class="val" id="appearVal">Dark ›</div></div>
+    <div class="srow" id="rowAuto"><div class="ic">🔊</div><div class="lab"><b>Auto-speak replies</b></div><div class="val" id="autoVal">On ›</div></div>
+    <div class="srow"><div class="ic">🌐</div><div class="lab"><b>Language</b></div><div class="val">English ›</div></div>
+    <div class="ssec">Voice <span style="float:right;text-transform:none;letter-spacing:0;color:var(--cyan)">Tap to preview · select to use</span></div>
+    <div class="vgrid" id="voiceGrid"></div>
+    <div class="ssec">About</div>
+    <div class="srow" id="rowPrivacy"><div class="ic">🛡️</div><div class="lab"><b>Privacy &amp; Security</b></div><div class="val">›</div></div>
+    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:20px">D4AI · D4TECH · Creating Solutions</p>
+  </div>
+</div>
+
+<!-- VOICE NOTE -->
+<div class="vpage" id="voiceNote">
+  <div class="vt">
+    <img class="logo" src="../d4ai_logo.png" style="width:36px;height:36px;border-radius:50%"/>
+    <div class="meta"><h1 style="font-size:15px">D4AI</h1><div class="online"><i></i> Online · v5-Ultimate</div></div>
+    <button class="voice-chip" id="noteVoiceChip" type="button">💼 Andromeda ▾</button>
+  </div>
+  <div class="vc">
+    <div class="vorb" id="noteOrb"><img src="../d4ai_logo.png" alt=""/></div>
+    <h2 id="noteLabel">Tap to speak</h2>
+    <div class="sub">Voice note · tap Send when done</div>
+    <div class="timer" id="noteTimer">00:00</div>
+    <div class="cap" id="noteCap" contenteditable="true" data-placeholder="Speak or type here — edit before Send"></div>
+    <div class="rowbtns">
+      <button class="btn-g" id="notePause" type="button">⏸ Pause</button>
+      <button class="btn-p" id="noteSend" type="button">➤ Send</button>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="c" id="noteKeys" type="button">⌨️</button>
+    <button class="main" id="noteSpeakBtn" type="button">🔊</button>
+    <button class="c" id="noteClose" type="button">✕</button>
+  </div>
+</div>
+
+<!-- VOICE CALL -->
+<div class="vpage" id="voiceCall">
+  <div class="vt">
+    <img class="logo" src="../d4ai_logo.png" style="width:36px;height:36px;border-radius:50%"/>
+    <div class="meta"><h1 style="font-size:15px">D4AI</h1><div class="online"><i></i> Online · v5-Ultimate</div></div>
+    <button class="voice-chip" id="callVoiceChip" type="button">💼 Andromeda ▾</button>
+  </div>
+  <div class="vc">
+    <div class="vorb" id="callOrb"><img src="../d4ai_logo.png" alt=""/></div>
+    <h2 id="callLabel">Tap to speak</h2>
+    <div class="sub">Live call · talk and D4AI replies</div>
+    <div class="timer" id="callTimer">00:00</div>
+    <div class="cap" id="callCap">Listening…</div>
+    <div class="rowbtns"><button class="btn-g" id="callPause" type="button">⏸ Pause</button></div>
+  </div>
+  <div class="bottom">
+    <button class="c" id="callKeys" type="button">⌨️</button>
+    <button class="main" id="callMain" type="button"><img src="../d4ai_logo.png" alt=""/></button>
+    <button class="c" id="callClose" type="button">✕</button>
+  </div>
+</div>
+
+<div id="callBubble"><img src="../d4ai_logo.png" alt=""/></div>
 
 <div id="drawerBg"></div>
 <aside id="drawer">
   <div class="dhead">
     <img src="../d4ai_logo.png" alt=""/>
-    <div>
-      <h2>D4AI</h2>
-      <div class="online"><i></i> Online · v5-Ultimate</div>
-    </div>
-    <button class="close" id="drawerClose" type="button">×</button>
+    <div><div style="font-weight:700">D4AI</div><div class="online"><i></i> Online · v5-Ultimate</div></div>
+    <button class="ib" id="drawerClose" type="button" style="margin-left:auto">×</button>
   </div>
   <div class="nav">
-    <button class="new" id="dNew" type="button">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-      New Chat
-    </button>
-    <button class="item" id="dHistory" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Chat History
-    </button>
-    <button class="item" id="dTools" type="button">
-      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      Tools &amp; Integrations
-    </button>
-    <button class="item" id="dVoiceCall" type="button">
-      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Voice &amp; Call
-    </button>
-    <button class="item" id="dSettings" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      Settings
-    </button>
-    <button class="item" id="dAbout" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      About D4AI
-    </button>
+    <button class="new" id="dNew" type="button">＋ New Chat</button>
+    <button class="item" id="dHistory" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Chat History</button>
+    <button class="item" id="dTools" type="button"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Tools &amp; Integrations</button>
+    <button class="item" id="dVoice" type="button"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Voice &amp; Call</button>
+    <button class="item" id="dSettings" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Settings</button>
+    <button class="item" id="dAbout" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> About D4AI</button>
     <div class="sec">Quick actions</div>
-    <button class="item" id="dClear" type="button">
-      <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      Clear Chat
-    </button>
-    <div class="toggle-row">
-      <span class="item" style="padding:0;pointer-events:none">
-        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        Dark/Light Mode
-      </span>
-      <button class="sw on" id="darkSw" type="button"><i></i></button>
-    </div>
-    <button class="item" id="dHelp" type="button">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
-      Help &amp; Support
-    </button>
-    <button class="item" id="dExit" type="button">
-      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-      Exit
-    </button>
+    <button class="item" id="dClear" type="button"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Clear Chat</button>
   </div>
   <div class="foot">D4AI · Creating Solutions. Innovating Lives.</div>
 </aside>
 
-<div id="voiceOverlay">
-  <div class="vtop">
-    <button class="ib" id="voiceBack" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-    <img class="logo" src="../d4ai_logo.png" style="width:36px;height:36px;border-radius:50%"/>
-    <div class="meta">
-      <h1 style="font-size:15px" id="voiceTitle">Voice note</h1>
-      <div class="call-badge" id="voiceSub">Tap orb · speak · Send</div>
-    </div>
-  </div>
-  <div class="vcenter">
-    <div class="vorb" id="micOrb"><img src="../d4ai_logo.png" alt=""/></div>
-    <p style="margin-top:18px;font-weight:600;font-size:16px" id="voiceLabel">Tap to speak</p>
-    <div class="cap" id="voiceCap">Speak clearly…</div>
-  </div>
-  <div class="vact">
-    <button class="btn-g" id="voiceCancel" type="button">Close</button>
-    <button class="btn-p" id="voiceSend" type="button">Send</button>
-  </div>
-</div>
-
 <script>
 (function(){
-  const LOGO = '../d4ai_logo.png';
-  const main = document.getElementById('main');
-  const input = document.getElementById('input');
-  const welcome = document.getElementById('welcome');
-  const splash = document.getElementById('splash');
-  const sendBtn = document.getElementById('sendBtn');
-  const sendLogo = document.getElementById('sendLogo');
-  const sendIcon = document.getElementById('sendIcon');
-  const stopIcon = document.getElementById('stopIcon');
-  const drawer = document.getElementById('drawer');
-  const drawerBg = document.getElementById('drawerBg');
-  const voiceOverlay = document.getElementById('voiceOverlay');
+  const LOGO='../d4ai_logo.png';
+  const VOICES=[
+    {id:'luna',emoji:'🌙',name:'Luna',tag:'Female · Soft · Calm',ds:'Default soft calm voice'},
+    {id:'orion',emoji:'🚀',name:'Orion',tag:'Male · Deep · Serious',ds:'Story and news'},
+    {id:'asteria',emoji:'✨',name:'Asteria',tag:'Female · Young · Happy',ds:'Friendly chat'},
+    {id:'thalia',emoji:'📚',name:'Thalia',tag:'Female · Clear · Teacher',ds:'Teaching and explaining'},
+    {id:'andromeda',emoji:'💼',name:'Andromeda',tag:'Female · Professional',ds:'Business'},
+    {id:'atlas',emoji:'💪',name:'Atlas',tag:'Male · Strong · Confident',ds:'Motivation'},
+    {id:'helios',emoji:'☀️',name:'Helios',tag:'Male · Friendly · Warm',ds:'Casual talk'},
+    {id:'callista',emoji:'🌸',name:'Callista',tag:'Female · Warm · Sweet',ds:'Story and emotional'},
+    {id:'draco',emoji:'🎬',name:'Draco',tag:'Male · Deep · Trailer',ds:'Drama'},
+    {id:'lyra',emoji:'🤖',name:'Lyra',tag:'Female · Sweet · Assistant',ds:'Assistant'}
+  ];
+  let voiceId=localStorage.getItem('d4_voice')||'andromeda';
+  let autoTalk=localStorage.getItem('d4_auto')!=='0';
+  let dark=localStorage.getItem('d4_dark')!=='0';
+  let busy=false;
+  let chats=JSON.parse(localStorage.getItem('d4_chats')||'[]');
+  let currentId=localStorage.getItem('d4_cur')||null;
+  let voiceBuf='';
+  let noteTimer=null, noteSecs=0, callTimer=null, callSecs=0;
 
-  let busy = false;
-  let autoTalk = true;
-  let voiceMode = 'note'; // note | call
-  let voiceBuf = '';
-  let abortSpeak = false;
+  const splash=document.getElementById('splash');
+  setTimeout(function(){splash.classList.add('hide');setTimeout(function(){try{splash.remove()}catch(e){}},450)},1400);
 
-  // Splash only on cold start — never on New Chat
-  setTimeout(function(){
-    splash.classList.add('hide');
-    setTimeout(function(){ try{ splash.remove(); }catch(e){} }, 450);
-  }, 1300);
+  // typewriter welcome — stays forever
+  const welcomeFull="Hey! 👋 I'm D4AI — your personal AI assistant.\n\nI'm here anytime you need help: study, code, ideas, or just figuring something out. Talk to me like a friend.";
+  (function typeWelcome(){
+    const el=document.getElementById('welcomeType');
+    let i=0;
+    const t=setInterval(function(){
+      i++;
+      el.textContent=welcomeFull.slice(0,i).replace(/\n/g,'\n');
+      if(i>=welcomeFull.length) clearInterval(t);
+    },18);
+  })();
 
-  function bridge(){ return window.D4AI || null; }
+  function bridge(){return window.D4AI||null}
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+    document.getElementById(id).classList.add('on');
+  }
+  function voiceName(){var v=VOICES.find(function(x){return x.id===voiceId});return v?v.emoji+' '+v.name:voiceId}
+  function refreshVoiceChips(){
+    document.getElementById('noteVoiceChip').textContent=voiceName()+' ▾';
+    document.getElementById('callVoiceChip').textContent=voiceName()+' ▾';
+  }
+  refreshVoiceChips();
 
-  function updateSendUI(){
-    const has = (input.value || '').trim().length > 0;
-    if(busy){
-      sendLogo.style.display = 'none';
-      sendIcon.style.display = 'none';
-      stopIcon.style.display = 'block';
-      sendBtn.classList.add('stop');
-    } else if(has){
-      sendLogo.style.display = 'none';
-      stopIcon.style.display = 'none';
-      sendIcon.style.display = 'block';
-      sendBtn.classList.remove('stop');
+  // voice grid
+  const grid=document.getElementById('voiceGrid');
+  VOICES.forEach(function(v){
+    const d=document.createElement('button');
+    d.type='button'; d.className='vcard'+(v.id===voiceId?' active':''); d.dataset.id=v.id;
+    d.innerHTML='<div style="font-size:20px">'+v.emoji+'</div><div class="nm">'+v.name+(v.id===voiceId?' <span class="badge">Active</span>':'')+'</div><div class="tg">'+v.tag+'</div><div class="ds">'+v.ds+'</div>';
+    d.onclick=function(){
+      voiceId=v.id; localStorage.setItem('d4_voice',v.id);
+      refreshVoiceChips();
+      grid.querySelectorAll('.vcard').forEach(function(c){c.classList.remove('active');c.querySelector('.badge')&&c.querySelector('.badge').remove()});
+      d.classList.add('active');
+      const nm=d.querySelector('.nm'); if(nm && !nm.querySelector('.badge')) nm.insertAdjacentHTML('beforeend',' <span class="badge">Active</span>');
+      try{bridge()&&bridge().speak('Hi, I am '+v.name+', your D4AI voice.')}catch(e){}
+    };
+    grid.appendChild(d);
+  });
+
+  document.getElementById('autoTalk').textContent=autoTalk?'Auto-talk On':'Auto-talk Off';
+  document.getElementById('autoTalk').classList.toggle('on',autoTalk);
+  document.getElementById('autoVal').textContent=autoTalk?'On ›':'Off ›';
+  document.getElementById('appearVal').textContent=dark?'Dark ›':'Light ›';
+
+  function updateSend(){
+    const has=(document.getElementById('input').value||'').trim().length>0;
+    const logo=document.getElementById('sendLogo'), si=document.getElementById('sendIcon'), st=document.getElementById('stopIcon'), btn=document.getElementById('sendBtn');
+    if(busy){logo.style.display='none';si.style.display='none';st.style.display='block';btn.classList.add('stop')}
+    else if(has){logo.style.display='none';st.style.display='none';si.style.display='block';btn.classList.remove('stop')}
+    else{si.style.display='none';st.style.display='none';logo.style.display='block';btn.classList.remove('stop')}
+  }
+  document.getElementById('input').addEventListener('input',updateSend);
+
+  function saveChats(){localStorage.setItem('d4_chats',JSON.stringify(chats));if(currentId)localStorage.setItem('d4_cur',currentId)}
+  function ensureChat(){
+    if(!currentId){
+      currentId='c'+Date.now();
+      chats.unshift({id:currentId,title:'New chat',preview:'New conversation',time:Date.now(),messages:[]});
+      saveChats();
+    }
+  }
+  function addMsg(role,text){
+    // HERO STAYS — only append under #msgs
+    const msgs=document.getElementById('msgs');
+    const row=document.createElement('div');
+    row.className='row '+(role==='user'?'user':'ai');
+    if(role!=='user'){
+      const av=document.createElement('img');av.className='av';av.src=LOGO;row.appendChild(av);
+    }
+    const col=document.createElement('div');col.className='col';
+    const b=document.createElement('div');b.className='bubble';b.textContent=text;
+    col.appendChild(b);
+    if(role==='user'){
+      const t=document.createElement('div');t.className='time';
+      t.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+      col.appendChild(t);
     } else {
-      sendIcon.style.display = 'none';
-      stopIcon.style.display = 'none';
-      sendLogo.style.display = 'block';
-      sendBtn.classList.remove('stop');
+      const actions=document.createElement('div');actions.className='actions';
+      function mk(svg,fn){const btn=document.createElement('button');btn.type='button';btn.innerHTML=svg;btn.onclick=fn;return btn}
+      actions.appendChild(mk('<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',function(){try{bridge()&&bridge().speak(text)}catch(e){}}));
+      actions.appendChild(mk('<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',function(){try{navigator.clipboard.writeText(text)}catch(e){}}));
+      actions.appendChild(mk('<svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/></svg>',function(){}));
+      actions.appendChild(mk('<svg viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/></svg>',function(){}));
+      actions.appendChild(mk('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>',function(){}));
+      col.appendChild(actions);
     }
-  }
-  input.addEventListener('input', updateSendUI);
-
-  function clearChatUI(){
-    main.innerHTML = '';
-    const w = document.createElement('div');
-    w.className = 'welcome'; w.id = 'welcome';
-    w.innerHTML = '<div class="orb"><span class="r"></span><img src="'+LOGO+'" alt=""/></div>'+
-      '<h2>Hi — I\'m D4AI</h2>'+
-      '<p>Your personal AI by D4TECH. Ask anything, run phone commands, or talk with voice. Creating Solutions, Innovating Lives.</p>';
-    main.appendChild(w);
-  }
-
-  function addUser(text){
-    const wel = document.getElementById('welcome');
-    if(wel) wel.remove();
-    const row = document.createElement('div');
-    row.className = 'row user';
-    const col = document.createElement('div'); col.className = 'col';
-    const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text;
-    const t = document.createElement('div'); t.className = 'meta-t';
-    const now = new Date();
-    t.textContent = now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
-    col.appendChild(b); col.appendChild(t);
     row.appendChild(col);
-    main.appendChild(row);
-    main.scrollTop = main.scrollHeight;
-  }
-
-  function iconBtn(svgPath, title, onClick){
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.title = title;
-    btn.innerHTML = svgPath;
-    btn.onclick = onClick;
-    return btn;
-  }
-  const I_SPEAK = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
-  const I_COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-  const I_UP = '<svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>';
-  const I_DOWN = '<svg viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>';
-  const I_MORE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>';
-
-  function addAI(text){
-    const wel = document.getElementById('welcome');
-    if(wel) wel.remove();
-    const row = document.createElement('div');
-    row.className = 'row ai';
-    const av = document.createElement('img'); av.className = 'av'; av.src = LOGO;
-    const col = document.createElement('div'); col.className = 'col';
-    const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text;
-    const actions = document.createElement('div'); actions.className = 'actions';
-    actions.appendChild(iconBtn(I_SPEAK, 'Speak', function(){
-      try{ bridge() && bridge().speak(text); }catch(e){}
-    }));
-    actions.appendChild(iconBtn(I_COPY, 'Copy', function(){
-      try{ navigator.clipboard.writeText(text); }catch(e){}
-    }));
-    actions.appendChild(iconBtn(I_UP, 'Good', function(){}));
-    actions.appendChild(iconBtn(I_DOWN, 'Bad', function(){}));
-    actions.appendChild(iconBtn(I_MORE, 'More', function(){}));
-    col.appendChild(b); col.appendChild(actions);
-    row.appendChild(av); row.appendChild(col);
-    main.appendChild(row);
-    main.scrollTop = main.scrollHeight;
-    if(autoTalk){
-      try{ bridge() && bridge().speak(text); }catch(e){}
+    msgs.appendChild(row);
+    document.getElementById('chatMain').scrollTop=document.getElementById('chatMain').scrollHeight;
+    ensureChat();
+    const ch=chats.find(function(c){return c.id===currentId});
+    if(ch){
+      ch.messages.push({role:role,text:text});
+      if(role==='user'&&ch.title==='New chat') ch.title=text.slice(0,40);
+      ch.preview=text.slice(0,60);
+      ch.time=Date.now();
+      saveChats();
     }
+    if(role==='ai'&&autoTalk){try{bridge()&&bridge().speak(text)}catch(e){}}
   }
-
   function showThinking(){
     hideThinking();
-    const el = document.createElement('div');
-    el.className = 'thinking'; el.id = 'thinking';
-    el.innerHTML = '<div class="orb"><span class="r"></span><span class="r r2"></span><img src="'+LOGO+'" alt=""/></div>';
-    main.appendChild(el);
-    main.scrollTop = main.scrollHeight;
+    const el=document.createElement('div');el.className='thinking';el.id='thinking';
+    el.innerHTML='<div class="orb"><span class="r"></span><span class="r r2"></span><img src="'+LOGO+'"/></div>';
+    document.getElementById('msgs').appendChild(el);
+    document.getElementById('chatMain').scrollTop=9e9;
   }
-  function hideThinking(){
-    const t = document.getElementById('thinking');
-    if(t) t.remove();
-  }
+  function hideThinking(){const t=document.getElementById('thinking');if(t)t.remove()}
 
   function sendText(text){
-    text = (text || '').trim();
-    if(!text || busy) return;
-    busy = true;
-    updateSendUI();
-    addUser(text);
-    input.value = '';
-    updateSendUI();
+    text=(text||'').trim(); if(!text||busy) return;
+    busy=true; updateSend();
+    addMsg('user',text);
+    document.getElementById('input').value=''; updateSend();
     showThinking();
     try{
       if(bridge()) bridge().ask(text);
-      else {
-        hideThinking();
-        addAI('Native bridge not ready. Rebuild from Code Assist.');
-        busy = false; updateSendUI();
-      }
-    }catch(e){
-      hideThinking();
-      addAI('Could not reach D4AI.');
-      busy = false; updateSendUI();
-    }
+      else {hideThinking();addMsg('ai','Native bridge not ready.');busy=false;updateSend()}
+    }catch(e){hideThinking();addMsg('ai','Could not reach D4AI.');busy=false;updateSend()}
+  }
+  window.onD4AIReply=function(ok,msg){hideThinking();busy=false;updateSend();addMsg('ai',msg||'Try again.')};
+  window.onD4AITyping=function(on){if(on)showThinking();else hideThinking()};
+  window.onD4AIHeard=function(text){
+    voiceBuf=text||'';
+    document.getElementById('noteCap').textContent=voiceBuf;
+    document.getElementById('callCap').textContent=voiceBuf||'Listening…';
+    document.getElementById('noteLabel').textContent=voiceBuf?'Got it':'Listening…';
+    document.getElementById('callLabel').textContent=voiceBuf?'Got it':'Listening…';
+  };
+  window.onD4AIStatus=function(){};
+
+  document.getElementById('sendBtn').onclick=function(){
+    if(busy){busy=false;hideThinking();updateSend();return}
+    const t=(document.getElementById('input').value||'').trim();
+    if(t) sendText(t); else openCall();
+  };
+  document.getElementById('input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendText(this.value)}});
+  document.getElementById('btnMic').onclick=function(){openNote()};
+
+  // history
+  function renderHistory(q){
+    const list=document.getElementById('histList'); list.innerHTML='';
+    const qq=(q||'').toLowerCase();
+    chats.filter(function(c){return !qq|| (c.title+c.preview).toLowerCase().indexOf(qq)>=0}).forEach(function(c){
+      const d=document.createElement('div'); d.className='hitem';
+      const tm=new Date(c.time).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+      d.innerHTML='<img src="'+LOGO+'"/><div style="flex:1;min-width:0"><div class="t"></div><div class="s"></div></div><div class="tm"></div><button class="del" type="button">🗑</button>';
+      d.querySelector('.t').textContent=c.title; d.querySelector('.s').textContent=c.preview; d.querySelector('.tm').textContent=tm;
+      d.onclick=function(e){
+        if(e.target.classList.contains('del')){
+          chats=chats.filter(function(x){return x.id!==c.id}); saveChats(); renderHistory(document.getElementById('histSearch').value); return;
+        }
+        currentId=c.id; localStorage.setItem('d4_cur',c.id);
+        document.getElementById('msgs').innerHTML='';
+        (c.messages||[]).forEach(function(m){addMsg(m.role,m.text)});
+        // re-add without double-saving: simpler reload messages visually only
+        showScreen('screenChat');
+      };
+      d.querySelector('.del').onclick=function(e){e.stopPropagation();chats=chats.filter(function(x){return x.id!==c.id});saveChats();renderHistory(document.getElementById('histSearch').value)};
+      list.appendChild(d);
+    });
+  }
+  document.getElementById('histSearch').oninput=function(){renderHistory(this.value)};
+  document.getElementById('histBack').onclick=function(){showScreen('screenChat')};
+  document.getElementById('histNew').onclick=function(){newChat()};
+  document.getElementById('setBack').onclick=function(){showScreen('screenChat')};
+
+  function newChat(){
+    currentId=null; localStorage.removeItem('d4_cur');
+    document.getElementById('msgs').innerHTML='';
+    // hero stays
+    showScreen('screenChat');
   }
 
-  window.onD4AIReply = function(ok, msg){
-    hideThinking();
-    busy = false;
-    updateSendUI();
-    addAI(msg || (ok ? '' : 'Something went wrong. Try again.'));
+  // drawer
+  function openDrawer(on){document.getElementById('drawer').classList.toggle('on',on);document.getElementById('drawerBg').classList.toggle('on',on)}
+  document.getElementById('btnMenu').onclick=function(){openDrawer(true)};
+  document.getElementById('drawerClose').onclick=function(){openDrawer(false)};
+  document.getElementById('drawerBg').onclick=function(){openDrawer(false)};
+  document.getElementById('dNew').onclick=function(){openDrawer(false);newChat()};
+  document.getElementById('dHistory').onclick=function(){openDrawer(false);renderHistory('');showScreen('screenHistory')};
+  document.getElementById('dSettings').onclick=function(){openDrawer(false);showScreen('screenSettings')};
+  document.getElementById('dVoice').onclick=function(){openDrawer(false);openCall()};
+  document.getElementById('dClear').onclick=function(){openDrawer(false);document.getElementById('msgs').innerHTML=''};
+  document.getElementById('dAbout').onclick=function(){openDrawer(false);addMsg('ai','I am D4AI by D4TECH — Creating Solutions, Innovating Lives.')};
+  document.getElementById('dTools').onclick=function(){openDrawer(false);addMsg('ai','Tools: phone commands, open apps, brightness, volume, calls — say them naturally.')};
+
+  document.getElementById('autoTalk').onclick=function(){
+    autoTalk=!autoTalk; localStorage.setItem('d4_auto',autoTalk?'1':'0');
+    this.textContent=autoTalk?'Auto-talk On':'Auto-talk Off'; this.classList.toggle('on',autoTalk);
+    document.getElementById('autoVal').textContent=autoTalk?'On ›':'Off ›';
   };
-  window.onD4AITyping = function(on){
-    if(on) showThinking(); else hideThinking();
+  document.getElementById('rowAuto').onclick=function(){document.getElementById('autoTalk').click()};
+  document.getElementById('rowAppear').onclick=function(){
+    dark=!dark; localStorage.setItem('d4_dark',dark?'1':'0');
+    document.getElementById('appearVal').textContent=dark?'Dark ›':'Light ›';
+    document.body.style.background=dark?'':'#f1f5f9';
+    document.body.style.color=dark?'':'#0f172a';
   };
-  window.onD4AIHeard = function(text){
-    voiceBuf = text || '';
-    document.getElementById('voiceCap').textContent = voiceBuf || 'Listening…';
-    document.getElementById('voiceLabel').textContent = voiceBuf ? 'Got it' : 'Listening…';
-  };
-  window.onD4AIStatus = function(){};
+  document.getElementById('rowPrivacy').onclick=function(){addMsg('ai','Privacy: chats stay on your device where possible. Mic and permissions are only used when you use those features.');showScreen('screenChat')};
 
-  // Send button: empty = voice call, text = send, busy = stop
-  sendBtn.addEventListener('click', function(){
-    if(busy){
-      abortSpeak = true;
-      busy = false;
-      hideThinking();
-      updateSendUI();
-      return;
-    }
-    const t = (input.value || '').trim();
-    if(t) sendText(t);
-    else openVoice('call');
-  });
-
-  input.addEventListener('keydown', function(e){
-    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendText(input.value); }
-  });
-
-  document.getElementById('btnMic').onclick = function(){ openVoice('note'); };
-
-  function openVoice(mode){
-    voiceMode = mode;
-    voiceBuf = '';
-    document.getElementById('voiceTitle').textContent = mode === 'call' ? 'Voice call' : 'Voice note';
-    document.getElementById('voiceSub').textContent = mode === 'call' ? 'Live call · talk with D4AI' : 'Tap orb · speak · Send';
-    document.getElementById('voiceCap').textContent = 'Speak clearly…';
-    document.getElementById('voiceLabel').textContent = 'Tap to speak';
-    voiceOverlay.classList.add('on');
-    try{ bridge() && bridge().listen(); }catch(e){}
+  // voice note / call
+  function openNote(){
+    voiceBuf=''; noteSecs=0;
+    document.getElementById('noteCap').textContent='';
+    document.getElementById('noteLabel').textContent='Tap to speak';
+    document.getElementById('noteTimer').textContent='00:00';
+    document.getElementById('voiceNote').classList.add('on');
+    clearInterval(noteTimer);
+    noteTimer=setInterval(function(){noteSecs++;document.getElementById('noteTimer').textContent=fmt(noteSecs)},1000);
+    try{bridge()&&bridge().listen()}catch(e){}
   }
-  function closeVoice(){
-    voiceOverlay.classList.remove('on');
-    try{ bridge() && bridge().stopListen(); }catch(e){}
+  function openCall(){
+    voiceBuf=''; callSecs=0;
+    document.getElementById('callCap').textContent='Listening…';
+    document.getElementById('callLabel').textContent='Tap to speak';
+    document.getElementById('callTimer').textContent='00:00';
+    document.getElementById('voiceCall').classList.add('on');
+    document.getElementById('callBubble').classList.remove('on');
+    clearInterval(callTimer);
+    callTimer=setInterval(function(){callSecs++;document.getElementById('callTimer').textContent=fmt(callSecs)},1000);
+    try{bridge()&&bridge().listen()}catch(e){}
   }
-  document.getElementById('voiceBack').onclick = closeVoice;
-  document.getElementById('voiceCancel').onclick = closeVoice;
-  document.getElementById('micOrb').onclick = function(){
-    try{ bridge() && bridge().listen(); }catch(e){}
-    document.getElementById('voiceLabel').textContent = 'Listening…';
+  function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function closeNote(){document.getElementById('voiceNote').classList.remove('on');clearInterval(noteTimer);try{bridge()&&bridge().stopListen()}catch(e){}}
+  function closeCall(){document.getElementById('voiceCall').classList.remove('on');clearInterval(callTimer);try{bridge()&&bridge().stopListen()}catch(e){}}
+  document.getElementById('noteClose').onclick=closeNote;
+  document.getElementById('noteKeys').onclick=function(){closeNote()};
+  document.getElementById('noteOrb').onclick=function(){try{bridge()&&bridge().listen()}catch(e){};document.getElementById('noteLabel').textContent='Listening…'};
+  document.getElementById('noteSpeakBtn').onclick=function(){try{bridge()&&bridge().listen()}catch(e){}};
+  document.getElementById('notePause').onclick=function(){try{bridge()&&bridge().stopListen()}catch(e){};document.getElementById('noteLabel').textContent='Paused'};
+  document.getElementById('noteSend').onclick=function(){
+    const t=(document.getElementById('noteCap').textContent||voiceBuf||'').trim();
+    closeNote(); if(t) sendText(t);
   };
-  document.getElementById('voiceSend').onclick = function(){
-    const t = voiceBuf.trim();
-    closeVoice();
-    if(t) sendText(t);
-  };
+  document.getElementById('noteCap').addEventListener('input',function(){voiceBuf=this.textContent});
 
-  // Auto-talk
-  document.getElementById('autoTalk').onclick = function(){
-    autoTalk = !autoTalk;
-    this.textContent = autoTalk ? 'Auto-talk On' : 'Auto-talk Off';
-    this.classList.toggle('on', autoTalk);
+  document.getElementById('callClose').onclick=closeCall;
+  document.getElementById('callKeys').onclick=function(){
+    // minimize to bubble
+    document.getElementById('voiceCall').classList.remove('on');
+    document.getElementById('callBubble').classList.add('on');
   };
+  document.getElementById('callBubble').onclick=function(){
+    this.classList.remove('on');
+    document.getElementById('voiceCall').classList.add('on');
+  };
+  document.getElementById('callOrb').onclick=function(){try{bridge()&&bridge().listen()}catch(e){};document.getElementById('callLabel').textContent='Listening…'};
+  document.getElementById('callMain').onclick=function(){try{bridge()&&bridge().listen()}catch(e){}};
+  document.getElementById('callPause').onclick=function(){try{bridge()&&bridge().stopListen()}catch(e){};document.getElementById('callLabel').textContent='Paused'};
 
-  // Drawer
-  function openDrawer(on){
-    drawer.classList.toggle('on', on);
-    drawerBg.classList.toggle('on', on);
-  }
-  document.getElementById('btnMenu').onclick = function(){ openDrawer(true); };
-  document.getElementById('drawerClose').onclick = function(){ openDrawer(false); };
-  drawerBg.onclick = function(){ openDrawer(false); };
+  document.getElementById('noteVoiceChip').onclick=function(){closeNote();showScreen('screenSettings')};
+  document.getElementById('callVoiceChip').onclick=function(){closeCall();showScreen('screenSettings')};
 
-  document.getElementById('dNew').onclick = function(){
-    openDrawer(false);
-    // New chat — NO splash
-    clearChatUI();
-  };
-  document.getElementById('dClear').onclick = function(){ openDrawer(false); clearChatUI(); };
-  document.getElementById('dHistory').onclick = function(){
-    openDrawer(false);
-    addAI('Chat history is kept on this device for your recent turns. Start a New Chat anytime from the menu.');
-  };
-  document.getElementById('dTools').onclick = function(){
-    openDrawer(false);
-    addAI('Tools & integrations: phone commands, open apps, brightness, volume, calls, and more — say them naturally.');
-  };
-  document.getElementById('dVoiceCall').onclick = function(){ openDrawer(false); openVoice('call'); };
-  document.getElementById('dSettings').onclick = function(){
-    openDrawer(false);
-    addAI('Settings: use Auto-talk in the top bar, and Wake/Sleep from voice commands or system assistant.');
-  };
-  document.getElementById('dAbout').onclick = function(){
-    openDrawer(false);
-    addAI('I am D4AI by D4TECH — Creating Solutions, Innovating Lives. Chat, voice, and device control on your phone.');
-  };
-  document.getElementById('dHelp').onclick = function(){
-    openDrawer(false);
-    addAI('Try: “open WhatsApp”, “increase brightness”, or ask any question. Use the mic for voice notes or the logo send button for a live call.');
-  };
-  document.getElementById('dExit').onclick = function(){ openDrawer(false); };
-  document.getElementById('darkSw').onclick = function(){ this.classList.toggle('on'); };
-
-  document.getElementById('btnLink').onclick = function(){
-    addAI('Attach a link or file from the chat — paste a URL in your message and I will use it.');
-  };
-
-  updateSendUI();
+  updateSend();
 })();
 </script>
 </body>
