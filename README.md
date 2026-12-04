@@ -1,33 +1,32 @@
-# D4AI
+# D4 AI App — On-device assistant
 
-**Personal Android AI assistant by D4TECH**  
-*Creating Solutions, Innovating Lives* — Amurun Destiny O.
+**Repository:** D4 AI mobile / device application  
+**Companion:** [`D4AI-web`](https://github.com/amurunoghenetejiri/D4AI-web)
 
-## Code Assist
+---
 
-Clone:
+## What D4 AI App does
 
-```text
-https://github.com/amurunoghenetejiri/D4AI.git
-```
+D4 AI is an assistant that can help you control and use your phone through natural commands, for example:
 
-Open the project → it must show **Android · 1 module** → **Run**.
+- Open apps and navigate the device  
+- Play or control **music**  
+- Change simple settings when permitted  
+- Answer questions and run assistant workflows  
 
-See **CODE_ASSIST.md**.
+Exact capabilities depend on OS permissions the user grants at install/runtime (microphone, accessibility, notification access, etc.).
 
-## Features
+---
 
-- Pollinations AI brain (branded **D4AI**)
-- Wake: button / Assist / Home long-press / earpod long-press  
-- On wake: “D4AI listening”  
-- Sleep: say “sleep”  
-- Commands: open apps, call (confirm), volume, mute, brightness, flashlight  
+## Install & permissions
 
-## Layout
+1. Install the app build for your platform.  
+2. Grant requested permissions (they are required for device control features).  
+3. Sign in if the build uses cloud sync with D4 AI Web.  
+4. Try voice or text commands from the main screen.
 
-```text
-app/           Android application module
-settings.gradle
-build.gradle
-web/           (optional web sources)
-```
+---
+
+## Privacy
+
+Device control stays on-device where possible. Cloud features only run when configured and authenticated. Review permission prompts carefully before enabling full control.
